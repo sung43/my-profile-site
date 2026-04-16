@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김개발 - 풀스택 개발자 포트폴리오</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/tailwind.css" />
+
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      code,
+      .code-text {
+        font-family: "Fira Code", monospace;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-900 text-slate-100">
+    <!-- 네비게이션 -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-900/95 backdrop-blur-md border-b border-slate-700"
+      id="navbar"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center"
+      >
+        <!-- 로고 -->
+        <div
+          class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+        >
+          김개발
+        </div>
+
+        <!-- 데스크탑 메뉴 -->
+        <div class="hidden md:flex gap-8">
+          <a
+            href="#about"
+            class="nav-link text-slate-300 hover:text-blue-400 transition-colors"
+            >About</a
+          >
+          <a
+            href="#skills"
+            class="nav-link text-slate-300 hover:text-blue-400 transition-colors"
+            >Skills</a
+          >
+          <a
+            href="#projects"
+            class="nav-link text-slate-300 hover:text-blue-400 transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#contact"
+            class="nav-link text-slate-300 hover:text-blue-400 transition-colors"
+            >Contact</a
+          >
+        </div>
+
+        <!-- 모바일 햄버거 메뉴 버튼 -->
+        <button
+          id="menu-toggle"
+          class="md:hidden w-8 h-8 flex flex-col justify-center gap-1.5"
+        >
+          <span class="w-6 h-0.5 bg-blue-400 transition-all"></span>
+          <span class="w-6 h-0.5 bg-blue-400 transition-all"></span>
+          <span class="w-6 h-0.5 bg-blue-400 transition-all"></span>
+        </button>
+      </div>
+
+      <!-- 모바일 메뉴 -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-slate-800 border-t border-slate-700"
+      >
+        <div class="px-4 py-4 space-y-3">
+          <a
+            href="#about"
+            class="block text-slate-300 hover:text-blue-400 py-2 transition-colors"
+            >About</a
+          >
+          <a
+            href="#skills"
+            class="block text-slate-300 hover:text-blue-400 py-2 transition-colors"
+            >Skills</a
+          >
+          <a
+            href="#projects"
+            class="block text-slate-300 hover:text-blue-400 py-2 transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#contact"
+            class="block text-slate-300 hover:text-blue-400 py-2 transition-colors"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero 섹션 -->
+    <header class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <!-- 배경 그라디언트 -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-slate-900 to-slate-900 -z-10"
+      ></div>
+
+      <!-- 데코레이션 원형 -->
+      <div
+        class="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl -z-10"
+      ></div>
+      <div
+        class="absolute -bottom-20 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl -z-10"
+      ></div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- 이름 -->
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4">
+          <span
+            class="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent animate-fade-in"
+          >
+            김개발
+          </span>
+        </h1>
+
+        <!-- 역할 (타이핑 효과) -->
+        <div class="h-12 mb-6 flex items-center justify-center">
+          <span class="text-2xl sm:text-3xl font-semibold">
+            <span class="text-blue-400">풀스택 개발자</span>
+            <span class="typing-cursor">|</span>
+          </span>
+        </div>
+
+        <!-- 소개 -->
+        <p class="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto">
+          뛰어난 엔지니어 개발자
+        </p>
+
+        <!-- CTA 버튼 -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#projects"
+            class="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-semibold hover:from-blue-500 hover:to-purple-500 transition-all transform hover:scale-105 shadow-lg"
+          >
+            프로젝트 보기
+          </a>
+          <a
+            href="#contact"
+            class="px-8 py-3 border-2 border-blue-400 text-blue-400 rounded-lg font-semibold hover:bg-blue-400/10 transition-all"
+          >
+            연락하기
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- About 섹션 -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold mb-12 text-center">
+          <span
+            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+            >About Me</span
+          >
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- 아바타 -->
+          <div class="flex justify-center">
+            <div
+              class="w-48 h-48 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg flex items-center justify-center border-2 border-blue-400/30 transform hover:scale-105 transition-transform"
+            >
+              <svg
+                class="w-24 h-24 text-blue-400"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 소개 텍스트 -->
+          <div>
+            <p class="text-slate-300 mb-6 leading-relaxed">
+              저는 C#, TypeScript, Java를 능숙하게 다루는 풀스택 개발자입니다.
+              백엔드에서 프론트엔드까지 전체 스택을 이해하고 있어, 사용자
+              경험부터 서버 아키텍처까지 최적화된 솔루션을 제공할 수 있습니다.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="bg-slate-700/50 p-4 rounded-lg border border-blue-400/20"
+              >
+                <div class="text-2xl font-bold text-blue-400">5+</div>
+                <div class="text-sm text-slate-400">Years Experience</div>
+              </div>
+              <div
+                class="bg-slate-700/50 p-4 rounded-lg border border-blue-400/20"
+              >
+                <div class="text-2xl font-bold text-purple-400">30+</div>
+                <div class="text-sm text-slate-400">Projects</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold mb-12 text-center">
+          <span
+            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+            >Skills</span
+          >
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- C# 카드 -->
+          <div
+            class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-blue-400/50 transition-all transform hover:scale-105 skill-card"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center"
+              >
+                <span class="text-xl font-bold">#</span>
+              </div>
+              <h3 class="text-xl font-semibold">C#</h3>
+            </div>
+            <div class="space-y-2">
+              <p class="text-sm text-slate-400">.NET Framework / Core</p>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div
+                  class="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full skill-bar"
+                  style="width: 90%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TypeScript 카드 -->
+          <div
+            class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-purple-400/50 transition-all transform hover:scale-105 skill-card"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center"
+              >
+                <span class="text-xl font-bold">TS</span>
+              </div>
+              <h3 class="text-xl font-semibold">TypeScript</h3>
+            </div>
+            <div class="space-y-2">
+              <p class="text-sm text-slate-400">React / Node.js</p>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div
+                  class="bg-gradient-to-r from-purple-500 to-purple-400 h-2 rounded-full skill-bar"
+                  style="width: 85%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Java 카드 -->
+          <div
+            class="bg-slate-800/50 p-6 rounded-lg border border-slate-700 hover:border-emerald-400/50 transition-all transform hover:scale-105 skill-card"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center"
+              >
+                <span class="text-sm font-bold">Java</span>
+              </div>
+              <h3 class="text-xl font-semibold">Java</h3>
+            </div>
+            <div class="space-y-2">
+              <p class="text-sm text-slate-400">Spring / Spring Boot</p>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div
+                  class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-2 rounded-full skill-bar"
+                  style="width: 88%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 추가 기술 -->
+        <div class="mt-12">
+          <h3 class="text-xl font-semibold mb-6 text-center">
+            Other Technologies
+          </h3>
+          <div class="flex flex-wrap gap-3 justify-center">
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >Git</span
+            >
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >Docker</span
+            >
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >AWS</span
+            >
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >SQL</span
+            >
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >REST API</span
+            >
+            <span
+              class="px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-full text-sm hover:border-blue-400/50 transition-colors"
+              >GraphQL</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects 섹션 -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold mb-12 text-center">
+          <span
+            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+            >Featured Projects</span
+          >
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- 프로젝트 1 -->
+          <div
+            class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden hover:border-blue-400/50 transition-all transform hover:scale-105 project-card"
+          >
+            <div
+              class="h-40 bg-gradient-to-br from-blue-600/20 to-purple-600/20"
+            ></div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">이커머스 플랫폼</h3>
+              <p class="text-slate-400 text-sm mb-4">
+                C#과 React를 사용한 풀스택 이커머스 솔루션. 실시간 결제 처리 및
+                재고 관리 시스템 구현.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full"
+                  >C#</span
+                >
+                <span
+                  class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full"
+                  >React</span
+                >
+                <span
+                  class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full"
+                  >SQL Server</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >GitHub →</a
+                >
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >Demo →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- 프로젝트 2 -->
+          <div
+            class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden hover:border-purple-400/50 transition-all transform hover:scale-105 project-card"
+          >
+            <div
+              class="h-40 bg-gradient-to-br from-purple-600/20 to-blue-600/20"
+            ></div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">클라우드 관리 시스템</h3>
+              <p class="text-slate-400 text-sm mb-4">
+                Java Spring Boot 기반의 AWS 클라우드 리소스 관리 및 모니터링
+                대시보드.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full"
+                  >Java</span
+                >
+                <span
+                  class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full"
+                  >Spring Boot</span
+                >
+                <span
+                  class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full"
+                  >AWS</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >GitHub →</a
+                >
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >Demo →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- 프로젝트 3 -->
+          <div
+            class="bg-slate-900 border border-slate-700 rounded-lg overflow-hidden hover:border-emerald-400/50 transition-all transform hover:scale-105 project-card"
+          >
+            <div
+              class="h-40 bg-gradient-to-br from-emerald-600/20 to-blue-600/20"
+            ></div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">실시간 협업 도구</h3>
+              <p class="text-slate-400 text-sm mb-4">
+                TypeScript와 Node.js로 구현한 실시간 협업 플랫폼. WebSocket
+                기반의 즉시 동기화.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full"
+                  >TypeScript</span
+                >
+                <span
+                  class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full"
+                  >Node.js</span
+                >
+                <span
+                  class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full"
+                  >WebSocket</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >GitHub →</a
+                >
+                <a
+                  href="#"
+                  class="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >Demo →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-8">
+          <span
+            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+            >Get In Touch</span
+          >
+        </h2>
+
+        <p class="text-slate-400 mb-8">
+          프로젝트 협력, 채용, 또는 기술 상담이 필요하신가요?<br />
+          언제든지 연락해주세요!
+        </p>
+
+        <!-- 이메일 -->
+        <div class="mb-8">
+          <a
+            href="mailto:sung43@gymcoding.com"
+            class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-semibold hover:from-blue-500 hover:to-purple-500 transition-all transform hover:scale-105 shadow-lg"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+            sung43@gymcoding.com으로 메일 보내기
+          </a>
+        </div>
+
+        <!-- 소셜 링크 -->
+        <div class="flex gap-6 justify-center mb-8">
+          <a
+            href="#"
+            class="w-12 h-12 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-blue-400/50 hover:bg-blue-500/10 transition-all"
+            title="GitHub"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-purple-400/50 hover:bg-purple-500/10 transition-all"
+            title="LinkedIn"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 간단한 연락 폼 -->
+        <form
+          class="bg-slate-800/50 p-8 rounded-lg border border-slate-700"
+          id="contact-form"
+        >
+          <div class="mb-4">
+            <input
+              type="text"
+              placeholder="이름"
+              class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-400 transition-colors"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <input
+              type="email"
+              placeholder="이메일"
+              class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-400 transition-colors"
+              required
+            />
+          </div>
+          <div class="mb-6">
+            <textarea
+              placeholder="메시지"
+              rows="4"
+              class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-400 transition-colors resize-none"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-semibold hover:from-blue-500 hover:to-purple-500 transition-all"
+          >
+            메시지 보내기
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-700 text-center text-slate-400 text-sm"
+    >
+      <p>© 2024 김개발. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/main.js"></script>
+  </body>
+</html>
